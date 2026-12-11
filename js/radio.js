@@ -25,7 +25,7 @@
   audio.preload = "none";
   audio.setAttribute("playsinline", "");
 
-  var state = "idle";          // idle | loading | playing | paused | error
+  var state = "idle";          // idle | armed | loading | playing | paused | error
   var streamIndex = 0;
   var wantPlay = false;
   var stallTimer = null;
@@ -70,8 +70,10 @@
     if (p && p.catch) {
       p.catch(function (err) {
         if (err && err.name === "NotAllowedError") {
+          // El navegador no permite sonido sin interacción: se espera el primer toque.
           wantPlay = false; clearStall();
-          setState("paused");
+          stopDownload();
+          if (autoMode) armGesture(); else setState("paused");
         }
         // Los demás errores llegan por el evento "error".
       });
@@ -111,7 +113,35 @@
   }
 
   function toggle() {
+    disarmGesture();
     if (state === "playing" || state === "loading") pause(); else play();
+  }
+
+  /* ---- Reproducción automática ---------------------------------------
+     Se intenta sonar apenas carga la página. Los navegadores (Chrome,
+     Safari, Firefox) bloquean el audio con sonido hasta que la persona
+     interactúa; en ese caso la emisora arranca sola con el primer toque,
+     clic, tecla o gesto de pasar página. */
+  var autoMode = false;
+  var GESTURES = ["pointerup", "touchend", "keydown", "click"];
+
+  function onFirstGesture(e) {
+    // si el primer toque es el propio botón de la radio, él se encarga
+    if (e && e.target && e.target.closest && e.target.closest('[data-action="radio-toggle"]')) { disarmGesture(); return; }
+    disarmGesture();
+    if (state === "armed") play();
+  }
+  function armGesture() {
+    setState("armed");
+    GESTURES.forEach(function (ev) { document.addEventListener(ev, onFirstGesture, true); });
+  }
+  function disarmGesture() {
+    GESTURES.forEach(function (ev) { document.removeEventListener(ev, onFirstGesture, true); });
+  }
+
+  function autoplay() {
+    autoMode = true;
+    play();
   }
 
   audio.addEventListener("playing", function () { clearStall(); if (wantPlay) setState("playing"); });
@@ -140,8 +170,7 @@
         artist: "102.9 FM · Tropicana, la de aquí",
         album: "Novena de Aguinaldos",
         artwork: [
-          { src: "assets/img/icon-192.png", sizes: "192x192", type: "image/png" },
-          { src: "assets/img/icon-512.png", sizes: "512x512", type: "image/png" }
+          { src: "assets/img/favicon-192.png", sizes: "192x192", type: "image/png" }
         ]
       });
       navigator.mediaSession.setActionHandler("play", play);
@@ -151,8 +180,9 @@
   }
 
   window.TropicanaRadio = {
-    play: play,
-    pause: pause,
+    play: function () { disarmGesture(); play(); },
+    pause: function () { disarmGesture(); pause(); },
+    autoplay: autoplay,
     toggle: toggle,
     setVolume: setVolume,
     getVolume: function () { return audio.volume; },

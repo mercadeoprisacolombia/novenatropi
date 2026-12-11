@@ -385,6 +385,7 @@
   /* ------------------------------------------------------------------ */
   var STATUS = {
     idle: "102.9 FM · Toca para escuchar",
+    armed: "Toca la pantalla para activar el sonido",
     loading: "Conectando con la emisora…",
     playing: "Sonando en vivo",
     paused: "En pausa · 102.9 FM",
@@ -396,7 +397,7 @@
     var btn = $(".player__btn");
     Radio.onChange(function (s) {
       els.player.setAttribute("data-state", s);
-      document.body.setAttribute("data-radio", s === "paused" ? "idle" : s);
+      document.body.setAttribute("data-radio", s === "paused" || s === "armed" ? "idle" : s);
       status.textContent = STATUS[s] || "";
       btn.setAttribute("aria-label", s === "playing" || s === "loading" ? "Pausar Tropicana Bogotá" : "Reproducir Tropicana Bogotá en vivo");
       btn.setAttribute("aria-pressed", s === "playing" || s === "loading" ? "true" : "false");
@@ -478,6 +479,7 @@
       return;
     }
     bindRadio();
+    Radio.autoplay();   // la emisora arranca sola (o con el primer toque si el navegador lo exige)
     document.addEventListener("click", onClick);
     document.addEventListener("keydown", onKey);
     window.addEventListener("resize", onResize);

@@ -28,7 +28,7 @@ js/pages.js             Motor que convierte el contenido en páginas y lo pagina
 js/app.js               Libro, navegación, índice, memoria de lectura, compartir
 js/radio.js             Reproductor de Tropicana Bogotá en vivo
 assets/img/             Gráficos extraídos de la pieza impresa (telón, ornamentos, logos…)
-assets/fonts/           Montserrat, Oswald y Anton (alojadas localmente)
+assets/fonts/           GarageGothic Bold (titulares) y Montserrat (textos), alojadas localmente
 assets/vendor/          StPageFlip 2.0.7 (efecto de pasar páginas, licencia MIT)
 ```
 
@@ -55,10 +55,25 @@ se parten, etc.). Agregar una sección nueva la añade también al índice.
 - Indicador de sección y página, barra de progreso y botón para volver a la portada.
 - Memoria de lectura (LocalStorage): la portada ofrece "Continuar: Día X".
 - Del 16 al 24 de diciembre (hora de Bogotá) se resalta el día que toca rezar.
+- Favicon oficial de tropicanafm.com.
 - Enlaces directos por sección (`#dia-3`, `#gozos`…) y botón Compartir.
 - Botones "Continúa con…" que siguen el orden de la novena.
 
+## Tipografía
+
+- **Titulares e interfaz:** GarageGothic Bold, la fuente de la pieza impresa
+  (archivo suministrado por Tropicana, convertido a WOFF2). Se aplica con
+  `size-adjust: 132%` para que ópticamente ocupe lo mismo que una condensada estándar.
+- **Textos:** Montserrat.
+- Sin tracking: no se usa `letter-spacing` en ningún texto.
+
 ## Radio en vivo
+
+La emisora **intenta sonar automáticamente al abrir la página**. Los navegadores
+(Chrome, Safari, Firefox, sobre todo en celulares) bloquean el audio con sonido
+hasta que la persona interactúa; en ese caso el reproductor muestra
+"Toca la pantalla para activar el sonido" y la radio arranca sola con el primer
+toque, clic, tecla o gesto de pasar página, sin tener que buscar el botón.
 
 StreamWorldRadio publica la estación *Tropicana Bogotá (HJRX 102.9) Caracol
 Radio* con el montaje `TROPICANA` de StreamTheWorld (Triton Digital)

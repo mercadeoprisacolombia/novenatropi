@@ -21,8 +21,8 @@
   --line: rgba(232, 199, 102, 0.22);
 
   --font-body: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-head: "Oswald", "Arial Narrow", Impact, sans-serif;
-  --font-display: "Anton", "Oswald", Impact, sans-serif;
+  --font-head: "GarageGothic", "Arial Narrow", Impact, sans-serif;
+  --font-display: "GarageGothic", "Arial Narrow", Impact, sans-serif;
 
   --sidebar-w: 344px;
   --topbar-h: 54px;
@@ -254,7 +254,6 @@ svg { display: block; }
   margin: 0;
   font-family: var(--font-head);
   font-size: 15px;
-  letter-spacing: .06em;
   text-transform: uppercase;
   white-space: nowrap;
   overflow: hidden;
@@ -285,7 +284,6 @@ svg { display: block; }
   margin: 4px 0 0;
   font-family: var(--font-head);
   font-size: 13px;
-  letter-spacing: .28em;
   text-transform: uppercase;
   color: var(--gold);
 }
@@ -353,7 +351,8 @@ svg { display: block; }
   border-top-color: var(--yellow);
   animation: spin 1s linear infinite;
 }
-.player[data-state="playing"] .player__btn { animation: glow 2.4s ease-in-out infinite; }
+.player[data-state="playing"] .player__btn,
+.player[data-state="armed"] .player__btn { animation: glow 2.4s ease-in-out infinite; }
 
 .player__info { grid-area: info; min-width: 0; }
 .player__live {
@@ -367,7 +366,6 @@ svg { display: block; }
   font-family: var(--font-head);
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: .16em;
   text-transform: uppercase;
   color: var(--yellow);
 }
@@ -385,7 +383,6 @@ svg { display: block; }
   font-weight: 600;
   line-height: 1.15;
   white-space: nowrap;
-  letter-spacing: .01em;
 }
 .player__status {
   margin: 1px 0 0;
@@ -476,7 +473,6 @@ svg { display: block; }
   margin: 0 0 6px;
   font-family: var(--font-head);
   font-size: 13px;
-  letter-spacing: .3em;
   text-transform: uppercase;
   color: var(--gold);
 }
@@ -497,7 +493,6 @@ svg { display: block; }
   font-family: var(--font-head);
   font-size: 12px;
   font-weight: 500;
-  letter-spacing: .18em;
   text-transform: uppercase;
   color: var(--yellow);
 }
@@ -552,7 +547,6 @@ svg { display: block; }
 .toc__day small {
   font-size: 9.5px;
   font-weight: 500;
-  letter-spacing: .14em;
   text-transform: uppercase;
   color: var(--muted);
   margin-bottom: 2px;
