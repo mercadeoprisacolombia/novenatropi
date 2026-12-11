@@ -108,7 +108,12 @@
       }
     }
     W = Math.floor(W); H = Math.floor(H);
-    var fs = Math.max(14.5, Math.min(18, Math.min(W, H * 0.72) * 0.0385));
+    var base = Math.min(W, H * 0.72);
+    // En celulares (página angosta) la letra es un poco más pequeña.
+    var isPhone = !spread && Math.min(window.innerWidth, window.innerHeight) < 600;
+    var fs = isPhone
+      ? Math.max(13.2, Math.min(15, base * 0.0355))
+      : Math.max(14.5, Math.min(18, base * 0.0385));
     return { W: W, H: H, spread: spread, fs: Math.round(fs * 10) / 10 };
   }
 
