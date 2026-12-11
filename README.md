@@ -95,7 +95,8 @@ navegador no lo permite (iOS); allí se usan los botones del teléfono.
 
 - `assets/vendor/page-flip.browser.js` tiene dos ajustes pequeños, documentados
   al inicio del archivo: los botones de anterior/siguiente funcionan en modo de
-  una página, y en ese modo basta arrastrar más allá del 40 % de la página para
-  pasarla.
+  una página, en ese modo basta arrastrar más allá del 40 % de la página para
+  pasarla, y la portada y la contraportada pasan como hojas flexibles, igual
+  que las páginas internas.
 - Las piezas promocionales con tipografía de marca (*En Tropicana Bogotá…* y
   *Aguinaldos pa' mi gente*) se muestran como imagen, tal cual el impreso.

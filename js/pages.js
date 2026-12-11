@@ -361,7 +361,6 @@
   /* ------------------------------------------------------------------ */
   function coverPage(sec, ctx) {
     var p = newPage("cover", sec);
-    p.el.setAttribute("data-density", "hard");
     var actions = h("div", { class: "cover__actions" });
     actions.appendChild(h("button", { type: "button", class: "cover__btn", "data-action": "open" }, ["Abrir la novena"]));
     if (ctx.today) {
@@ -408,7 +407,6 @@
 
   function livePage(sec) {
     var p = newPage("live", sec);
-    p.el.setAttribute("data-density", "hard");
     var title = h("h2", { class: "live__title" });
     sec.title.forEach(function (t, i) { if (i) title.appendChild(document.createElement("br")); title.appendChild(document.createTextNode(t)); });
     p.content.appendChild(h("div", { class: "live" }, [
