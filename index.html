@@ -23,9 +23,9 @@
   <link rel="preload" href="assets/img/telon.webp" as="image" type="image/webp">
   <link rel="preload" href="assets/img/titulo-novena.webp" as="image" type="image/webp">
 
-  <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/book.css">
+  <link rel="stylesheet" href="assets/fonts/fonts.css?v=20261211b">
+  <link rel="stylesheet" href="css/styles.css?v=20261211b">
+  <link rel="stylesheet" href="css/book.css?v=20261211b">
 </head>
 <body>
   <a class="skip-link" href="#indice">Ir al índice</a>
@@ -88,8 +88,8 @@
     <!-- Barra lateral: radio + índice -->
     <aside class="sidebar" id="sidebar" aria-label="Radio e índice">
       <div class="sidebar__brand">
-        <img src="assets/img/logo-tropicana.webp" alt="Tropicana, la de aquí" width="667" height="245">
-        <p>Novena de Aguinaldos</p>
+        <img class="sidebar__novena" src="assets/img/titulo-novena.webp" alt="Novena de Aguinaldos" width="813" height="306">
+        <img class="sidebar__tropicana" src="assets/img/logo-tropicana.webp" alt="Tropicana, la de aquí" width="667" height="245">
       </div>
       <!-- Reproductor Tropicana Bogotá (permanece fuera del libro: no se reinicia al pasar páginas) -->
       <section class="player" id="player" data-state="idle" aria-label="Tropicana Bogotá en vivo">
@@ -113,7 +113,7 @@
 
       <div class="drawer" id="drawer">
         <div class="drawer__head">
-          <img src="assets/img/logo-tropicana.webp" alt="Tropicana, la de aquí" width="667" height="245" class="drawer__logo" loading="lazy">
+          <img src="assets/img/titulo-novena.webp" alt="Novena de Aguinaldos" width="813" height="306" class="drawer__logo" loading="lazy">
           <button class="icon-btn drawer__close" type="button" data-action="menu-close" aria-label="Cerrar índice">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
           </button>
@@ -142,10 +142,10 @@
     <p class="noscript">Esta novena interactiva necesita JavaScript para funcionar.</p>
   </noscript>
 
-  <script src="assets/vendor/page-flip.browser.js" defer></script>
-  <script src="content/novena.js" defer></script>
-  <script src="js/radio.js" defer></script>
-  <script src="js/pages.js" defer></script>
-  <script src="js/app.js" defer></script>
+  <script src="assets/vendor/page-flip.browser.js?v=20261211b" defer></script>
+  <script src="content/novena.js?v=20261211b" defer></script>
+  <script src="js/radio.js?v=20261211b" defer></script>
+  <script src="js/pages.js?v=20261211b" defer></script>
+  <script src="js/app.js?v=20261211b" defer></script>
 </body>
 </html>
