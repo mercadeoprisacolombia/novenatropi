@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Novena de Aguinaldos · Tropicana Bogotá</title>
+  <meta name="description" content="La Novena de Aguinaldos de Tropicana Bogotá: oraciones, consideraciones de los nueve días, gozos, villancicos y recetas tradicionales, con la radio en vivo.">
+  <meta name="theme-color" content="#9e1424">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Novena de Aguinaldos · Tropicana Bogotá">
+  <meta property="og:description" content="Villancicos · Oraciones · Recetas tradicionales. Vive la novena con Tropicana, la de aquí.">
+  <meta property="og:image" content="assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <link rel="preload" href="assets/fonts/montserrat-normal-latin-JTUSjIg1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/oswald-normal-latin-TK3IWkUH.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/telon.webp" as="image" type="image/webp">
+  <link rel="preload" href="assets/img/titulo-novena.webp" as="image" type="image/webp">
+
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/book.css">
+</head>
+<body>
+  <a class="skip-link" href="#indice">Ir al índice</a>
+
+  <div class="app" id="app">
+
+    <!-- Barra superior (solo móvil / tablet) -->
+    <header class="topbar" aria-label="Navegación del libro">
+      <button class="icon-btn" type="button" data-action="home" aria-label="Volver a la portada">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2Zm0 0A2 2 0 0 0 6 22h12v-4"/></svg>
+      </button>
+      <div class="topbar__nav">
+        <button class="icon-btn icon-btn--ghost" type="button" data-action="prev" aria-label="Página anterior">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <p class="indicator" aria-live="polite"><span class="indicator__label" data-indicator-label>Portada</span><span class="indicator__page" data-indicator-page></span></p>
+        <button class="icon-btn icon-btn--ghost" type="button" data-action="next" aria-label="Página siguiente">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+      <button class="icon-btn" type="button" data-action="menu" aria-label="Abrir índice" aria-controls="sidebar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+    </header>
+
+    <!-- Escenario del libro -->
+    <main class="stage" id="stage" aria-label="Libro de la novena">
+      <button class="stage__arrow stage__arrow--prev" type="button" data-action="prev" aria-label="Página anterior">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+
+      <div class="book-wrap" id="bookWrap">
+        <div class="book-shift" id="bookShift">
+          <div class="book-host" id="bookHost"></div>
+        </div>
+        <div class="book-loading" id="bookLoading" aria-hidden="true"><span></span></div>
+      </div>
+
+      <button class="stage__arrow stage__arrow--next" type="button" data-action="next" aria-label="Página siguiente">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+
+      <!-- Pie del libro (escritorio) -->
+      <div class="stage__footer">
+        <button class="pill-btn pill-btn--ghost" type="button" data-action="home">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2Zm0 0A2 2 0 0 0 6 22h12v-4"/></svg>
+          Portada
+        </button>
+        <div class="progress" role="presentation">
+          <p class="indicator"><span class="indicator__label" data-indicator-label>Portada</span><span class="indicator__page" data-indicator-page></span></p>
+          <div class="progress__bar"><span data-progress></span></div>
+        </div>
+        <button class="pill-btn pill-btn--ghost" type="button" data-action="share">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+          Compartir
+        </button>
+      </div>
+    </main>
+
+    <!-- Barra lateral: radio + índice -->
+    <aside class="sidebar" id="sidebar" aria-label="Radio e índice">
+      <div class="sidebar__brand">
+        <img src="assets/img/logo-tropicana.webp" alt="Tropicana, la de aquí" width="667" height="245">
+        <p>Novena de Aguinaldos</p>
+      </div>
+      <!-- Reproductor Tropicana Bogotá (permanece fuera del libro: no se reinicia al pasar páginas) -->
+      <section class="player" id="player" data-state="idle" aria-label="Tropicana Bogotá en vivo">
+        <button class="player__btn" type="button" data-action="radio-toggle" aria-label="Reproducir Tropicana Bogotá en vivo">
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+          <span class="i-spin" aria-hidden="true"></span>
+        </button>
+        <div class="player__info">
+          <p class="player__live"><span class="dot"></span>En vivo</p>
+          <p class="player__name">Tropicana Bogotá</p>
+          <p class="player__status" data-radio-status>102.9 FM · Toca para escuchar</p>
+        </div>
+        <div class="player__eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <label class="player__vol" data-volume-wrap>
+          <span class="sr-only">Volumen</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+          <input type="range" min="0" max="1" step="0.01" value="0.85" data-volume aria-label="Volumen">
+        </label>
+      </section>
+
+      <div class="drawer" id="drawer">
+        <div class="drawer__head">
+          <img src="assets/img/logo-tropicana.webp" alt="Tropicana, la de aquí" width="667" height="245" class="drawer__logo" loading="lazy">
+          <button class="icon-btn drawer__close" type="button" data-action="menu-close" aria-label="Cerrar índice">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <nav class="toc" id="indice" aria-label="Índice de contenido">
+          <p class="toc__title">Índice</p>
+          <div class="toc__body" data-toc></div>
+        </nav>
+        <div class="drawer__foot">
+          <button class="pill-btn" type="button" data-action="share">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+            Compartir la novena
+          </button>
+        </div>
+      </div>
+    </aside>
+    <div class="scrim" data-action="menu-close" hidden></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Contenedor oculto donde se miden y paginan los textos -->
+  <div class="measure" id="measure" aria-hidden="true"></div>
+
+  <noscript>
+    <p class="noscript">Esta novena interactiva necesita JavaScript para funcionar.</p>
+  </noscript>
+
+  <script src="assets/vendor/page-flip.browser.js" defer></script>
+  <script src="content/novena.js" defer></script>
+  <script src="js/radio.js" defer></script>
+  <script src="js/pages.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
